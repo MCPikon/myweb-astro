@@ -1,62 +1,62 @@
 export const initHeaderScroll = () => {
-  let cleanupHeader = () => {}
+  let cleanupHeader = () => {};
 
   const ensureSentinel = () => {
-    const existing = document.querySelector('[data-header-sentinel]')
-    if (existing) return existing as HTMLElement
+    const existing = document.querySelector("[data-header-sentinel]");
+    if (existing) return existing as HTMLElement;
 
-    const sentinel = document.createElement('span')
-    sentinel.dataset.headerSentinel = 'true'
-    sentinel.setAttribute('aria-hidden', 'true')
-    sentinel.style.position = 'absolute'
-    sentinel.style.top = '0'
-    sentinel.style.left = '0'
-    sentinel.style.width = '1px'
-    sentinel.style.height = '1px'
-    sentinel.style.pointerEvents = 'none'
-    sentinel.style.opacity = '0'
-    document.body.prepend(sentinel)
-    return sentinel
-  }
+    const sentinel = document.createElement("span");
+    sentinel.dataset.headerSentinel = "true";
+    sentinel.setAttribute("aria-hidden", "true");
+    sentinel.style.position = "absolute";
+    sentinel.style.top = "0";
+    sentinel.style.left = "0";
+    sentinel.style.width = "1px";
+    sentinel.style.height = "1px";
+    sentinel.style.pointerEvents = "none";
+    sentinel.style.opacity = "0";
+    document.body.prepend(sentinel);
+    return sentinel;
+  };
 
   const setupHeader = () => {
-    const headerSection = document.querySelector('.header-section')
-    const navContent = document.querySelector('.nav-content')
+    const headerSection = document.querySelector(".header-section");
+    const navContent = document.querySelector(".nav-content");
 
-    if (!headerSection || !navContent) return
+    if (!headerSection || !navContent) return;
 
-    cleanupHeader()
+    cleanupHeader();
 
-    const sentinel = ensureSentinel()
-    let lastScrolledState = false
+    const sentinel = ensureSentinel();
+    let lastScrolledState = false;
 
     const updateState = (isScrolled: boolean) => {
-      if (isScrolled === lastScrolledState) return
+      if (isScrolled === lastScrolledState) return;
 
-      lastScrolledState = isScrolled
-      headerSection.classList.toggle('scrolled', isScrolled)
-      navContent.classList.toggle('scrolled', isScrolled)
-    }
+      lastScrolledState = isScrolled;
+      headerSection.classList.toggle("scrolled", isScrolled);
+      navContent.classList.toggle("scrolled", isScrolled);
+    };
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        updateState(!entry.isIntersecting)
+        updateState(!entry.isIntersecting);
       },
       { threshold: 0 },
-    )
+    );
 
-    observer.observe(sentinel)
+    observer.observe(sentinel);
 
     cleanupHeader = () => {
-      observer.disconnect()
-    }
-  }
+      observer.disconnect();
+    };
+  };
 
-  setupHeader()
-  document.addEventListener('astro:after-swap', setupHeader)
+  setupHeader();
+  document.addEventListener("astro:after-swap", setupHeader);
 
   return () => {
-    cleanupHeader()
-    document.removeEventListener('astro:after-swap', setupHeader)
-  }
-}
+    cleanupHeader();
+    document.removeEventListener("astro:after-swap", setupHeader);
+  };
+};

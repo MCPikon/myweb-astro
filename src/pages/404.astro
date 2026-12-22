@@ -2,7 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import PageNav from "@/components/PageNav.astro";
 import { Image } from "astro:assets";
-import lostWebp from "public/404.webp";
+import lostWebp from "@/assets/404.webp";
 import { getI18N } from "@/i18n";
 
 const currentLocale = Astro.currentLocale ?? "es";
@@ -22,9 +22,7 @@ const lostWebpWidths = [320, 480, 640, 960, lostWebp.width].filter(
         <h1 class="text-9xl font-semibold flex justify-center items-center">
           404
         </h1>
-        <p class="text-center font-semibold">
-          {i18n.NOT_FOUND_DESCRIPTION}
-        </p>
+        <p class="text-center font-semibold">{i18n.NOT_FOUND_DESCRIPTION}</p>
         <div class="flex justify-center mt-6">
           <div class="relative inline-block">
             <Image
@@ -47,8 +45,9 @@ const lostWebpWidths = [320, 480, 640, 960, lostWebp.width].filter(
           <a
             href={currentLocale === "es" ? "/" : `/${currentLocale}/`}
             class="lost-button px-4 py-2 rounded-xl font-semibold transition-all ease-in-out"
-            >{i18n.NOT_FOUND_BUTTON}</a
           >
+            {i18n.NOT_FOUND_BUTTON}
+          </a>
         </div>
       </div>
     </section>

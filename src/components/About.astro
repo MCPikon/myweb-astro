@@ -1,8 +1,8 @@
 ---
 import { getI18N } from "@/i18n";
-import vertexAI from "public/logos/vertexai.svg";
-import intellijIdea from "public/logos/intellij-idea.svg";
-import pycharm from "public/logos/pycharm.svg";
+import vertexAI from "@/assets/logos/vertexai.svg";
+import intellijIdea from "@/assets/logos/intellij-idea.svg";
+import pycharm from "@/assets/logos/pycharm.svg";
 import { Image } from "astro:assets";
 
 const currentLocale = Astro.currentLocale ?? "es";
@@ -12,27 +12,22 @@ const i18n = getI18N({ currentLocale });
 <section id="about" class="w-5/6 mx-auto m-6">
   <div class="reveal gap-8 py-8 px-4 mx-auto">
     <div class="mt-4 md:mt-0">
-      <h2
-        class="mb-4 text-4xl tracking-tight font-extrabold text-(--color-about-title) sm:text-3xl md:text-5xl pb-2 text-center"
-      >
+      <h2 class="mb-4 text-4xl tracking-tight font-extrabold text-(--color-about-title) sm:text-3xl md:text-5xl pb-2 text-center">
         {i18n.ABOUT_TITLE}
       </h2>
-      <p
-        class="mb-6 font-light text-(--color-text-muted) md:text-lg text-center sm:w-5/6 w-full mx-auto"
-      >
+      <p class="mb-6 font-light text-(--color-text-muted) md:text-lg text-center sm:w-5/6 w-full mx-auto">
         {i18n.ABOUT_TEXT_1}
         <br />
         {i18n.ABOUT_TEXT_2}
-        <span
-          class="font-bold text-transparent bg-clip-text bg-linear-to-r from-primary to-(--color-about-text-3-to)"
-          >{i18n.ABOUT_TEXT_3}</span
-        >{i18n.ABOUT_TEXT_4}
+        <span class="font-bold text-transparent bg-clip-text bg-linear-to-r from-primary to-(--color-about-text-3-to)">
+          {i18n.ABOUT_TEXT_3}
+        </span>
+        {i18n.ABOUT_TEXT_4}
         <br />
-        {i18n.ABOUT_TEXT_5}<span class="font-bold text-primary"
-          >{i18n.ABOUT_TEXT_6}</span
-        >{i18n.ABOUT_TEXT_7}<span class="font-bold text-primary"
-          >{i18n.ABOUT_TEXT_8}</span
-        >
+        {i18n.ABOUT_TEXT_5}
+        <span class="font-bold text-primary">{i18n.ABOUT_TEXT_6}</span>
+        {i18n.ABOUT_TEXT_7}
+        <span class="font-bold text-primary">{i18n.ABOUT_TEXT_8}</span>
         <br />
         <br />
         {i18n.ABOUT_TEXT_9}
@@ -41,14 +36,10 @@ const i18n = getI18N({ currentLocale });
     <section class="py-10">
       <div class="container mx-auto">
         <div class="reveal reveal-delay-1">
-          <h3
-            class="text-2xl text-transparent bg-clip-text bg-linear-to-r from-primary to-(--color-skills-title-to) font-extrabold py-3 text-center"
-          >
+          <h3 class="text-2xl text-transparent bg-clip-text bg-linear-to-r from-primary to-(--color-skills-title-to) font-extrabold py-3 text-center">
             {i18n.ABOUT_SKILLS_TITLE}
           </h3>
-          <div
-            class="opacity-75 flex gap-5 flex-wrap w-full sm:justify-center justify-center"
-          >
+          <div class="opacity-75 flex gap-5 flex-wrap w-full sm:justify-center justify-center">
             <Image
               class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
               src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
@@ -137,14 +128,10 @@ const i18n = getI18N({ currentLocale });
         </div>
       </div>
       <div class="reveal reveal-delay-2">
-        <h3
-          class="mt-8 text-2xl text-transparent bg-clip-text bg-linear-to-r from-(--color-tools-title-from) to-(--color-tools-title-to) font-extrabold py-3 text-center"
-        >
+        <h3 class="mt-8 text-2xl text-transparent bg-clip-text bg-linear-to-r from-(--color-tools-title-from) to-(--color-tools-title-to) font-extrabold py-3 text-center">
           {i18n.ABOUT_TOOLS_TITLE}
         </h3>
-        <div
-          class="opacity-75 flex gap-5 flex-wrap w-full sm:justify-center justify-center"
-        >
+        <div class="opacity-75 flex gap-5 flex-wrap w-full sm:justify-center justify-center">
           <Image
             class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
             src={intellijIdea}

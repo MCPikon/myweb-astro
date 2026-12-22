@@ -10,7 +10,7 @@ interface Props {
   NAME: string;
   GITHUB_URL: string;
   WEB_URL?: string;
-  IMAGE_PATH: string;
+  IMAGE_PATH: ImageMetadata;
   DESCRIPTION: string;
   TECH: string[];
   PRIORITY?: boolean;
@@ -36,7 +36,9 @@ const {
     class="reveal flex lg:flex-row flex-col text-center lg:text-start items-center gap-8"
   >
     <Image
-      class={"project-item-image h-auto w-full max-w-md rounded-xl transition-all ease-in-out md:hover:scale-110 lg:w-96"}
+      class={
+        "project-item-image h-auto w-full max-w-md rounded-xl transition-all ease-in-out md:hover:scale-110 lg:w-96"
+      }
       src={image}
       alt={name}
       width={384}
@@ -51,32 +53,24 @@ const {
       <div class="">
         <h2 class="sm:text-5xl text-3xl font-bold text-primary">
           {name}
-          {
-            name == "myweb-astro" && (
-              <span class="ms-3 whitespace-nowrap text-lg align-middle bg-sky-900 text-blue-100 px-2.5 py-0.5 rounded-md">
-                {i18n.PROJECT_ITEM_BADGE}
-              </span>
-            )
-          }
+          {name == "myweb-astro" && (
+            <span class="ms-3 whitespace-nowrap text-lg align-middle bg-sky-900 text-blue-100 px-2.5 py-0.5 rounded-md">
+              {i18n.PROJECT_ITEM_BADGE}
+            </span>
+          )}
         </h2>
-        <p class="text-(--color-text-muted) py-1">
-          {description}
-        </p>
+        <p class="text-(--color-text-muted) py-1">{description}</p>
       </div>
       <div class="flex gap-3 justify-center lg:justify-start flex-wrap">
-        {
-          tech.map((techItem) => {
-            return (
-              <span class="px-2 text-xs font-semibold py-1 rounded-md text-primary bg-primary/15">
-                {techItem}
-              </span>
-            );
-          })
-        }
+        {tech.map((techItem) => {
+          return (
+            <span class="px-2 text-xs font-semibold py-1 rounded-md text-primary bg-primary/15">
+              {techItem}
+            </span>
+          );
+        })}
       </div>
-      <div
-        class="flex flex-wrap gap-3 justify-center lg:justify-start items-center md:mt-2"
-      >
+      <div class="flex flex-wrap gap-3 justify-center lg:justify-start items-center md:mt-2">
         <LinkIcon class="text-(--color-text-muted) size-6" />
         <a
           class="project-item-button"
@@ -84,24 +78,20 @@ const {
           rel="noopener"
           href={github}
         >
-          <GitHubIcon
-            class="project-item-icon project-item-icon--fill size-5"
-          />
+          <GitHubIcon class="project-item-icon project-item-icon--fill size-5" />
           {i18n.PROJECT_ITEM_GITHUB_BUTTON}
         </a>
-        {
-          url && (
-            <a
-              class="project-item-button"
-              target="_blank"
-              rel="noopener"
-              href={url}
-            >
-              <WebsiteIcon class="project-item-icon project-item-icon--stroke size-6" />
-              {i18n.PROJECT_ITEM_WEBSITE_BUTTON}
-            </a>
-          )
-        }
+        {url && (
+          <a
+            class="project-item-button"
+            target="_blank"
+            rel="noopener"
+            href={url}
+          >
+            <WebsiteIcon class="project-item-icon project-item-icon--stroke size-6" />
+            {i18n.PROJECT_ITEM_WEBSITE_BUTTON}
+          </a>
+        )}
       </div>
     </div>
   </div>

@@ -14,23 +14,19 @@ const cvPath =
 ---
 
 <header class="page-nav-header relative z-30">
-  <div class="page-nav-shell flex items-center gap-3">
+  <div class="page-nav-shell backdrop-blur-2xl backdrop-saturate-200 flex items-center gap-3 max-md:backdrop-blur-xl max-md:backdrop-saturate-160">
     <button id="back-button" class="page-nav-icon" type="button">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         class="size-5"
         viewBox="0 0 320 512"
       >
-        <path
-          d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"
-        ></path>
+        <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"></path>
       </svg>
     </button>
 
     <p class="page-nav-title">
-      <span class="page-nav-title-chip">
-        {title}
-      </span>
+      <span class="page-nav-title-chip">{title}</span>
     </p>
 
     <button id="page-menu-button" class="page-nav-icon" type="button">
@@ -43,32 +39,29 @@ const cvPath =
           d="M4 6H20M4 12H14M4 18H9"
           stroke-width="2"
           stroke-linecap="round"
-          stroke-linejoin="round"></path>
+          stroke-linejoin="round"
+        ></path>
       </svg>
     </button>
   </div>
 
   <div
     id="page-menu-item"
-    class="page-nav-dropdown hidden absolute z-50 w-full sm:w-96 right-0 top-full mt-2 sm:mt-3 rounded-2xl h-auto transition-all"
+    class="page-nav-dropdown backdrop-blur-[32px] backdrop-saturate-180 hidden absolute z-50 w-full sm:w-96 right-0 top-full mt-2 sm:mt-3 rounded-2xl h-auto transition-all"
   >
-    <div
-      class="flex flex-col justify-center items-center gap-3 px-3 m-3 py-3 sm:gap-4 sm:px-4 sm:m-4 sm:py-4"
-    >
-      {
-        ["", "#about", "#experience"].map((path, idx) => (
-          <a
-            class="nav-link page-nav-link w-full py-2 text-center rounded-xl font-bold"
-            href={getI18NPath(currentLocale, path)}
-          >
-            {idx === 0
-              ? i18n.INDEX_AND_PAGE_NAV_LINK_1
-              : idx === 1
-                ? i18n.INDEX_AND_PAGE_NAV_LINK_3
-                : i18n.INDEX_AND_PAGE_NAV_LINK_4}
-          </a>
-        ))
-      }
+    <div class="flex flex-col justify-center items-center gap-3 px-3 m-3 py-3 sm:gap-4 sm:px-4 sm:m-4 sm:py-4">
+      {["", "#about", "#experience"].map((path, idx) => (
+        <a
+          class="nav-link page-nav-link w-full py-2 text-center rounded-xl font-bold"
+          href={getI18NPath(currentLocale, path)}
+        >
+          {idx === 0
+            ? i18n.INDEX_AND_PAGE_NAV_LINK_1
+            : idx === 1
+              ? i18n.INDEX_AND_PAGE_NAV_LINK_3
+              : i18n.INDEX_AND_PAGE_NAV_LINK_4}
+        </a>
+      ))}
       <a
         class="nav-link page-nav-link w-full py-2 text-center rounded-xl font-bold"
         href={cvPath}
@@ -108,8 +101,6 @@ const cvPath =
     padding: 0.55rem 1.1rem;
     gap: 0.6rem;
     background: var(--color-glass-bg);
-    backdrop-filter: blur(40px) saturate(200%);
-    -webkit-backdrop-filter: blur(40px) saturate(200%);
     border: 1px solid var(--color-glass-border);
     box-shadow:
       0 16px 48px var(--color-shadow),
@@ -199,8 +190,6 @@ const cvPath =
       opacity 0.25s ease,
       transform 0.25s ease;
     background: var(--color-glass-bg);
-    backdrop-filter: blur(32px) saturate(180%);
-    -webkit-backdrop-filter: blur(32px) saturate(180%);
     border: 1px solid var(--color-glass-border);
     box-shadow:
       0 16px 40px var(--color-shadow),
@@ -222,8 +211,6 @@ const cvPath =
   @media (max-width: 768px) {
     .page-nav-shell {
       padding: 0.45rem 0.85rem;
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
     }
 
     .page-nav-icon {

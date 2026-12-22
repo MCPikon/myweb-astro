@@ -1,0 +1,22 @@
+---
+import { getI18N } from "@/i18n";
+
+const currentLocale = Astro.currentLocale ?? "es";
+const i18n = getI18N({ currentLocale });
+---
+
+<section id="languages" class="md:w-2/5 w-5/6 mx-auto m-6 py-16">
+  <h2 class="reveal mb-8 font-extrabold text-center text-4xl text-transparent bg-clip-text bg-linear-to-r from-primary to-(--color-experience-title-to)">
+    {i18n.LANGUAGES_TITLE}
+  </h2>
+  <ul class="reveal flex flex-wrap justify-center gap-4 text-center">
+    <li class="rounded-xl border border-(--color-border) px-6 py-4 text-(--color-text-strong)">
+      <span class="font-semibold">{i18n.LANGUAGE_SPANISH}</span>
+      <span class="text-(--color-text-muted)"> · {i18n.LANGUAGE_NATIVE}</span>
+    </li>
+    <li class="rounded-xl border border-(--color-border) px-6 py-4 text-(--color-text-strong)">
+      <span class="font-semibold">{i18n.LANGUAGE_ENGLISH}</span>
+      <span class="text-(--color-text-muted)"> · B2</span>
+    </li>
+  </ul>
+</section>

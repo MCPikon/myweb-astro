@@ -1,5 +1,5 @@
 ---
-import "src/styles/global.css";
+import "@/styles/global.css";
 
 import { ClientRouter } from "astro:transitions";
 import { Font } from "astro:assets";
@@ -102,6 +102,7 @@ const structuredData = {
     <meta name="twitter:image" content={resolvedImageWithDomain} />
     <meta name="twitter:image:alt" content="Portfolio de Javier Picón" />
     <script
+      is:inline
       type="application/ld+json"
       set:html={JSON.stringify(structuredData)}
     />

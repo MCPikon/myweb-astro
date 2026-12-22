@@ -18,37 +18,25 @@ const themeToggleToLight = i18n["THEME_TOGGLE_TO_LIGHT"] ?? "";
 const themeToggleToDark = i18n["THEME_TOGGLE_TO_DARK"] ?? "";
 ---
 
-<section
-  class="header-section fixed left-1/2 right-auto top-5 z-50 mx-auto mt-3 mb-6 w-[min(1200px,calc(100%-2rem))] -translate-x-1/2 transition-[width,margin,top,transform] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] max-md:mt-2 max-md:mb-5 max-md:w-[calc(100%-1.5rem)] max-md:duration-420"
->
-  <nav
-    class="glass-header nav-content relative flex w-full items-center justify-between overflow-hidden rounded-full px-4 py-2 transition-[border-radius,background,border-color,box-shadow] duration-600 ease-[cubic-bezier(0.68,-0.55,0.265,1.55)] max-md:duration-420"
-  >
+<section class="header-section fixed left-1/2 right-auto top-5 z-50 mx-auto mt-3 mb-6 w-[min(1200px,calc(100%-2rem))] -translate-x-1/2 transition-[width,margin,top,transform] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] max-md:mt-2 max-md:mb-5 max-md:w-[calc(100%-1.5rem)] max-md:duration-420">
+  <nav class="glass-header backdrop-blur-2xl backdrop-saturate-200 nav-content relative flex w-full items-center justify-between overflow-hidden rounded-full px-4 py-2 transition-[border-radius,background,border-color,box-shadow] duration-600 ease-[cubic-bezier(0.68,-0.55,0.265,1.55)] max-md:duration-420 max-md:backdrop-blur-xl max-md:backdrop-saturate-160">
     <div class="flex items-center gap-2">
       <a
         aria-label={EMAIL}
         href={"mailto:" + EMAIL}
         class="email-link-mobile flex lg:hidden p-2 rounded-lg glass-icon transition-all"
       >
-        <MailIcon
-          class="mail-icon text-(--color-text-muted) size-5 transition-all"
-        />
+        <MailIcon class="mail-icon text-(--color-text-muted) size-5 transition-all" />
       </a>
       <a
         aria-label={EMAIL}
         href={"mailto:" + EMAIL}
         class="email-link-desktop hidden lg:flex flex-row items-center justify-center gap-2 px-3 py-2 rounded-xl glass-link-header transition-all"
       >
-        <div
-          class="p-2 rounded-lg glass-icon transition-all flex items-center justify-center"
-        >
-          <MailIcon
-            class="mail-icon text-(--color-text-muted) size-5 transition-all"
-          />
+        <div class="p-2 rounded-lg glass-icon transition-all flex items-center justify-center">
+          <MailIcon class="mail-icon text-(--color-text-muted) size-5 transition-all" />
         </div>
-        <h3
-          class="text-sm text-(--color-text-muted) font-medium transition-all email-text"
-        >
+        <h3 class="text-sm text-(--color-text-muted) font-medium transition-all email-text">
           {EMAIL}
         </h3>
       </a>
@@ -102,9 +90,7 @@ const themeToggleToDark = i18n["THEME_TOGGLE_TO_DARK"] ?? "";
         href={INSTAGRAM_URL}
         class="p-2 rounded-lg glass-icon transition-all"
       >
-        <InstagramIcon
-          class="fill-(--color-text-muted) size-5 transition-all hover:fill-(--color-text-strong)"
-        />
+        <InstagramIcon class="fill-(--color-text-muted) size-5 transition-all hover:fill-(--color-text-strong)" />
       </a>
       <a
         aria-label="Github"
@@ -112,9 +98,7 @@ const themeToggleToDark = i18n["THEME_TOGGLE_TO_DARK"] ?? "";
         href={GITHUB_URL}
         class="p-2 rounded-lg glass-icon transition-all"
       >
-        <GitHubIcon
-          class="fill-(--color-text-muted) size-5 transition-all hover:fill-(--color-text-strong)"
-        />
+        <GitHubIcon class="fill-(--color-text-muted) size-5 transition-all hover:fill-(--color-text-strong)" />
       </a>
       <a
         aria-label="Linkedin"
@@ -122,9 +106,7 @@ const themeToggleToDark = i18n["THEME_TOGGLE_TO_DARK"] ?? "";
         href={LINKEDIN_URL}
         class="p-2 rounded-lg glass-icon transition-all"
       >
-        <LinkedinIcon
-          class="fill-(--color-text-muted) size-5 transition-all hover:fill-(--color-text-strong)"
-        />
+        <LinkedinIcon class="fill-(--color-text-muted) size-5 transition-all hover:fill-(--color-text-strong)" />
       </a>
     </div>
   </nav>
@@ -216,8 +198,6 @@ const themeToggleToDark = i18n["THEME_TOGGLE_TO_DARK"] ?? "";
 
   .glass-header {
     background: var(--color-glass-bg);
-    backdrop-filter: blur(40px) saturate(200%);
-    -webkit-backdrop-filter: blur(40px) saturate(200%);
     border: 1px solid var(--color-glass-border);
     box-shadow:
       0 16px 48px var(--color-shadow),
@@ -229,8 +209,6 @@ const themeToggleToDark = i18n["THEME_TOGGLE_TO_DARK"] ?? "";
 
   @media (max-width: 768px) {
     .glass-header {
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
     }
   }
 

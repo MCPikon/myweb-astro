@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import pfp from "public/pfp.webp";
-import wavingHand from "public/waving_hand.png";
+import pfp from "@/assets/pfp.webp";
+import wavingHand from "@/assets/waving_hand.png";
 
 import { getI18N } from "@/i18n";
 
@@ -21,23 +21,20 @@ const i18n = getI18N({ currentLocale });
     />
   </div>
   <div class="text-center">
-    <h1
-      class="py-4 text-(--color-text-muted) flex items-center gap-2 justify-center"
-    >
-      {i18n.HERO_CONTENT_TITLE}<span
-        ><Image
+    <h1 class="py-4 text-(--color-text-muted) flex items-center gap-2 justify-center">
+      {i18n.HERO_CONTENT_TITLE}
+      <span>
+        <Image
           class="size-5 sm:size-6 animate-wave-content inline-block origin-bottom"
           loading="eager"
           src={wavingHand}
           alt="waving hand emoji"
           widths={[20, 24, 32]}
           sizes="(min-width: 640px) 24px, 20px"
-        /></span
-      >
+        />
+      </span>
     </h1>
-    <p
-      class="pb-2 text-3xl font-bold text-transparent bg-clip-text bg-linear-to-r from-primary to-(--color-hero-content-subtitle-to) sm:text-3xl md:text-5xl"
-    >
+    <p class="pb-2 text-3xl font-bold text-transparent bg-clip-text bg-linear-to-r from-primary to-(--color-hero-content-subtitle-to) sm:text-3xl md:text-5xl">
       {i18n.HERO_CONTENT_SUBTITLE}
     </p>
     <p class="w-5/6 mx-auto mt-2 text-(--color-text) font-medium">
@@ -50,17 +47,22 @@ const i18n = getI18N({ currentLocale });
         height="1em"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        ><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g
+      >
+        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+        <g
           id="SVGRepo_tracerCarrier"
           stroke-linecap="round"
-          stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier">
+          stroke-linejoin="round"
+        ></g>
+        <g id="SVGRepo_iconCarrier">
           <path
             d="M19 9L14 14.1599C13.7429 14.4323 13.4329 14.6493 13.089 14.7976C12.7451 14.9459 12.3745 15.0225 12 15.0225C11.6255 15.0225 11.2549 14.9459 10.9109 14.7976C10.567 14.6493 10.2571 14.4323 10 14.1599L5 9"
             stroke-width="1.5"
             stroke-linecap="round"
-            stroke-linejoin="round"></path>
-        </g></svg
-      >
+            stroke-linejoin="round"
+          ></path>
+        </g>
+      </svg>
     </div>
   </div>
 </div>

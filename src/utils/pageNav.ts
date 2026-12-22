@@ -1,93 +1,102 @@
-import { goBack } from "@/utils/nav"
+import { goBack } from "@/utils/nav";
 
-let dropdownHideTimeout: number | undefined
-let cleanupPageNav: (() => void) | null = null
+let dropdownHideTimeout: number | undefined;
+let cleanupPageNav: (() => void) | null = null;
 
 export const initPageNav = () => {
-  cleanupPageNav?.()
+  cleanupPageNav?.();
 
-  const backBtn = document.getElementById("back-button")
-  const menuBtn = document.getElementById("page-menu-button")
-  const menuContent = document.getElementById("page-menu-item")
-  const navLinks = document.querySelectorAll<HTMLAnchorElement>(".nav-link")
-  let isMenuOpen = false
+  const backBtn = document.getElementById("back-button");
+  const menuBtn = document.getElementById("page-menu-button");
+  const menuContent = document.getElementById("page-menu-item");
+  const navLinks = document.querySelectorAll<HTMLAnchorElement>(".nav-link");
+  let isMenuOpen = false;
 
-  if (!backBtn || !menuBtn || !menuContent) return
+  if (!backBtn || !menuBtn || !menuContent) return;
 
   const setMenuOpen = (open: boolean) => {
-    if (open === isMenuOpen) return
+    if (open === isMenuOpen) return;
 
-    isMenuOpen = open
+    isMenuOpen = open;
 
     if (isMenuOpen) {
       if (dropdownHideTimeout) {
-        window.clearTimeout(dropdownHideTimeout)
-        dropdownHideTimeout = undefined
+        window.clearTimeout(dropdownHideTimeout);
+        dropdownHideTimeout = undefined;
       }
 
-      menuContent.classList.remove("hidden")
-      requestAnimationFrame(() => menuContent.classList.add("page-nav-dropdown--visible"))
-      return
+      menuContent.classList.remove("hidden");
+      requestAnimationFrame(() =>
+        menuContent.classList.add("page-nav-dropdown--visible"),
+      );
+      return;
     }
 
-    menuContent.classList.remove("page-nav-dropdown--visible")
+    menuContent.classList.remove("page-nav-dropdown--visible");
     dropdownHideTimeout = window.setTimeout(() => {
-      menuContent.classList.add("hidden")
-      dropdownHideTimeout = undefined
-    }, 250)
-  }
+      menuContent.classList.add("hidden");
+      dropdownHideTimeout = undefined;
+    }, 250);
+  };
 
-  setMenuOpen(false)
+  setMenuOpen(false);
 
   const handleBackClick = (e: MouseEvent) => {
-    e.stopPropagation()
-    goBack()
-  }
+    e.stopPropagation();
+    goBack();
+  };
 
   const handleMenuClick = (e: MouseEvent) => {
-    e.stopPropagation()
-    setMenuOpen(!isMenuOpen)
-  }
+    e.stopPropagation();
+    setMenuOpen(!isMenuOpen);
+  };
 
   const handleLinkClick = () => {
-    setMenuOpen(false)
-  }
+    setMenuOpen(false);
+  };
 
   const handleOutsideClick = (e: MouseEvent) => {
-    const target = e.target
+    const target = e.target;
 
-    if (isMenuOpen && target instanceof Node && !menuBtn.contains(target) && !menuContent.contains(target)) {
-      setMenuOpen(false)
+    if (
+      isMenuOpen &&
+      target instanceof Node &&
+      !menuBtn.contains(target) &&
+      !menuContent.contains(target)
+    ) {
+      setMenuOpen(false);
     }
-  }
+  };
 
   const handleEscapeKey = (e: KeyboardEvent) => {
-    if (e.key !== "Escape") return
+    if (e.key !== "Escape") return;
 
     if (isMenuOpen) {
-      setMenuOpen(false)
-      return
+      setMenuOpen(false);
+      return;
     }
 
-    goBack()
-  }
+    goBack();
+  };
 
-  backBtn.addEventListener("click", handleBackClick)
-  menuBtn.addEventListener("click", handleMenuClick)
-  navLinks.forEach((link) => link.addEventListener("click", handleLinkClick))
-  document.addEventListener("click", handleOutsideClick)
-  document.addEventListener("keydown", handleEscapeKey)
+  backBtn.addEventListener("click", handleBackClick);
+  menuBtn.addEventListener("click", handleMenuClick);
+  navLinks.forEach((link) => link.addEventListener("click", handleLinkClick));
+  document.addEventListener("click", handleOutsideClick);
+  document.addEventListener("keydown", handleEscapeKey);
 
   cleanupPageNav = () => {
-    backBtn.removeEventListener("click", handleBackClick)
-    menuBtn.removeEventListener("click", handleMenuClick)
-    navLinks.forEach((link) => link.removeEventListener("click", handleLinkClick))
-    document.removeEventListener("click", handleOutsideClick)
-    document.removeEventListener("keydown", handleEscapeKey)
+    backBtn.removeEventListener("click", handleBackClick);
+    menuBtn.removeEventListener("click", handleMenuClick);
+    navLinks.forEach((link) =>
+      link.removeEventListener("click", handleLinkClick),
+    );
+    document.removeEventListener("click", handleOutsideClick);
+    document.removeEventListener("keydown", handleEscapeKey);
 
     if (dropdownHideTimeout) {
-      window.clearTimeout(dropdownHideTimeout)
-      dropdownHideTimeout = undefined
+      window.clearTimeout(dropdownHideTimeout);
+      dropdownHideTimeout = undefined;
     }
-  }
-}
+  };
+};
