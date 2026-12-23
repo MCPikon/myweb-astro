@@ -3,7 +3,6 @@
     "NAME": "feelsdetector",
     "TYPE": "Sitio Web",
     "GITHUB_URL": "https://github.com/MCPikon/feelsdetector",
-    "IMAGE_PATH": "/projects/feelsdetector.webp",
     "DESCRIPTION": "Analizador de sentimientos de texto creado con HuggingFace, FastAPI, Streamlit y Redis.",
     "TECH": [
       "Python",
@@ -19,7 +18,6 @@
     "NAME": "cinemarustback",
     "TYPE": "API REST",
     "GITHUB_URL": "https://github.com/MCPikon/cinemarustback",
-    "IMAGE_PATH": "/projects/cinemarustback.webp",
     "DESCRIPTION": "API REST relacionada con películas, series y sus críticas creada con Rust y Actix Web.",
     "TECH": [
       "Rust",
@@ -35,7 +33,6 @@
     "NAME": "cinemawebfront",
     "TYPE": "Sitio Web",
     "GITHUB_URL": "https://github.com/MCPikon/cinemawebfront",
-    "IMAGE_PATH": "/projects/cinemawebfront.webp",
     "DESCRIPTION": "Sitio Web de reseñas e info de películas y series.",
     "TECH": ["Next.js", "ReactJS", "Tailwind CSS", "Typescript"]
   },
@@ -43,7 +40,6 @@
     "NAME": "cinemawebback",
     "TYPE": "API REST",
     "GITHUB_URL": "https://github.com/MCPikon/cinemawebback",
-    "IMAGE_PATH": "/projects/cinemawebback.webp",
     "DESCRIPTION": "API REST relacionada con películas, series y sus reseñas, creada con Java 17, Spring Boot 3 y MongoDB.",
     "TECH": [
       "Java 17",
@@ -60,7 +56,6 @@
     "TYPE": "Sitio Web",
     "GITHUB_URL": "https://github.com/MCPikon/link_bio",
     "WEB_URL": "https://mcpikon-links.vercel.app/",
-    "IMAGE_PATH": "/projects/link_bio.webp",
     "DESCRIPTION": "Web de enlaces personales creada con Python y el framework Reflex.",
     "TECH": ["Python", "Reflex"]
   },
@@ -69,7 +64,6 @@
     "TYPE": "Sitio Web",
     "GITHUB_URL": "https://github.com/MCPikon/myweb-astro",
     "WEB_URL": "https://javier-picon.vercel.app/",
-    "IMAGE_PATH": "/projects/myweb-astro.webp",
     "DESCRIPTION": "Esta página web, un portfolio creado con Astro, React y TailwindCSS",
     "TECH": [
       "Astro",
@@ -86,7 +80,6 @@
     "TYPE": "Telegram Bot",
     "GITHUB_URL": "https://github.com/MCPikon/FridayPyBot",
     "DESCRIPTION": "Un bot de Telegram con múltiples utilidades creado con Python y el módulo python-telegram-bot",
-    "IMAGE_PATH": "/projects/fridaypybot.webp",
     "TECH": ["Python", "python-telegram-bot"]
   },
   {
@@ -94,7 +87,6 @@
     "TYPE": "Sitio Web",
     "GITHUB_URL": "https://github.com/MCPikon/gestionTareasFront",
     "DESCRIPTION": "Página web de gestión de tareas creada con Angular y Bootstrap 5",
-    "IMAGE_PATH": "/projects/gestiontareasfront.webp",
     "TECH": ["Angular 13", "Bootstrap 5", "Typescript"]
   },
   {
@@ -102,7 +94,6 @@
     "TYPE": "API",
     "GITHUB_URL": "https://github.com/MCPikon/gestionTareasBack",
     "DESCRIPTION": "API de la web de gestion de tareas creada con Java y Spring Boot/Security",
-    "IMAGE_PATH": "/projects/gestiontareasback.webp",
     "TECH": ["Java 17", "Spring Boot", "Spring Security"]
   },
   {
@@ -110,7 +101,6 @@
     "TYPE": "Script",
     "GITHUB_URL": "https://github.com/MCPikon/weatherAPI_project",
     "DESCRIPTION": "Script de Python conectado con la API de OpenWeatherMap que muestra el tiempo de la ciudad que se le indique por parámetro.",
-    "IMAGE_PATH": "/projects/weatherapi_project.webp",
     "TECH": ["Python", "OpenWeatherMap API"]
   },
   {
@@ -118,7 +108,6 @@
     "TYPE": "Sitio Web",
     "GITHUB_URL": "https://github.com/MCPikon/ProyectoFinal-TiendaOnline",
     "DESCRIPTION": "Proyecto Final de GS DAW - Tienda Online de Videojuegos hecha con Java y Spring Boot.",
-    "IMAGE_PATH": "/projects/proyectofinal-tiendaonline.webp",
     "TECH": [
       "Java",
       "Spring Boot",
@@ -135,7 +124,6 @@
     "GITHUB_URL": "https://github.com/MCPikon/TestBuzzfeed",
     "WEB_URL": "https://mcpikon.github.io/TestBuzzfeed/",
     "DESCRIPTION": "Cuestionario Buzzfeed con la temática del anime Jujutsu Kaisen.",
-    "IMAGE_PATH": "/projects/testbuzzfeed.webp",
     "TECH": ["HTML", "CSS", "JavaScript", "Bootstrap 5"]
   }
 ]

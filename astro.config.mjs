@@ -1,5 +1,4 @@
 import { defineConfig, fontProviders } from "astro/config";
-import compress from "astro-compress";
 import sitemap from "@astrojs/sitemap";
 import robotsTxt from "astro-robots-txt";
 import tailwindcss from "@tailwindcss/vite";
@@ -9,16 +8,17 @@ export default defineConfig({
   site: "https://javier-picon.vercel.app",
   vite: {
     plugins: [tailwindcss()],
+    // Asegura que los estilos no se pierdan entre componentes
+    scopedStyleStrategy: "where",
   },
   fonts: [
     {
-      name: "IBM Plex Sans",
-      cssVariable: "--font-ibm-plex-sans",
+      name: "Geist",
+      cssVariable: "--font-geist",
       provider: fontProviders.google(),
     },
   ],
   integrations: [
-    compress(),
     sitemap(),
     robotsTxt({
       sitemap: [

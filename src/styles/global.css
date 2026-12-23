@@ -1,7 +1,10 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
 
 @layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
   :root {
     --color-primary: #14a1f0;
     --color-secondary: #087ec4;
@@ -17,15 +20,15 @@
     --color-scrollbar-track: #141414;
     --color-scrollbar-thumb: var(--color-secondary);
     --color-cursor: rgba(255, 255, 255, 0.75);
-    --color-glass-bg: color-mix(in srgb, var(--color-primary) 7%, transparent);
+    --color-glass-bg: color-mix(in srgb, var(--color-primary) 15%, transparent);
     --color-glass-border: color-mix(
       in srgb,
-      var(--color-primary) 20%,
+      var(--color-primary) 28%,
       transparent
     );
     --color-glass-shadow: color-mix(
       in srgb,
-      var(--color-primary) 12%,
+      var(--color-primary) 18%,
       transparent
     );
     --color-glass-highlight: #0000001a;
@@ -107,8 +110,8 @@
 
 @theme {
   /* Colors */
-  --color-primary: var(--color-primary);
-  --color-secondary: var(--color-secondary);
+  --color-primary: #14a1f0;
+  --color-secondary: #087ec4;
 
   /* Animations */
   --animate-text: text 5s ease infinite;

@@ -4,11 +4,16 @@ import PageNav from "@/components/PageNav.astro";
 import Footer from "@/components/Footer.astro";
 import ProjectItem from "@/components/ProjectItem.astro";
 
-import i18n from "@/i18n/es.json"
+import i18n from "@/i18n/es.json";
 import PROJECTS from "@/i18n/projects_es.json";
+
+import { PROJECT_IMAGES, type ProjectImageKey } from "@/utils/constants";
 ---
 
-<Layout title="Proyectos | Javier Picón">
+<Layout
+  title="Proyectos | Javier Picón"
+  description="Explora los proyectos de Javier Picón: aplicaciones backend, APIs y herramientas desarrolladas con Java, Python y otras tecnologías."
+>
   <main class="relative w-5/6 mx-auto" transition:persist>
     <PageNav title="/proyectos" />
     <section>
@@ -19,12 +24,22 @@ import PROJECTS from "@/i18n/projects_es.json";
         {i18n.PROJECTS_PAGE_SUBTITLE}
       </p>
       <div class="grid grid-cols-1 items-center w-full gap-4 mt-24">
-        {
-          PROJECTS?.map((project, index) => (
-            <ProjectItem {...project} PRIORITY={index === 0 || index === 1}/>
-            <hr class={index < PROJECTS.length-1 ? "opacity-10 mt-8 mb-8" : "opacity-0 mt-8 mb-8"}/>
-          ))
-        }
+        {PROJECTS?.map((project, index) => (
+          <>
+            <ProjectItem
+              {...project}
+              IMAGE_PATH={PROJECT_IMAGES[project.NAME as ProjectImageKey]}
+              PRIORITY={index < 2}
+            />
+            <hr
+              class={
+                index < PROJECTS.length - 1
+                  ? "opacity-10 mt-8 mb-8"
+                  : "opacity-0 mt-8 mb-8"
+              }
+            />
+          </>
+        ))}
       </div>
     </section>
   </main>

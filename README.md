@@ -1,9 +1,9 @@
 # MyWeb-Astro
 
-[![Astro](https://img.shields.io/badge/Astro-6.0.3-darkviolet?style=for-the-badge&logo=astro&logoColor=white&labelColor=101010)](https://astro.build/) &nbsp;
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.2.1-dodgerblue?style=for-the-badge&logo=tailwindcss&logoColor=white&labelColor=101010)](https://tailwindcss.com/) &nbsp;
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?style=for-the-badge&logo=typescript&logoColor=white&labelColor=101010)](https://www.typescriptlang.org/) &nbsp;
-[![pnpm](https://img.shields.io/badge/pnpm-8.12-pink?style=for-the-badge&logo=pnpm&logoColor=white&labelColor=101010)](https://pnpm.io/) &nbsp;
+[![Astro](https://img.shields.io/badge/Astro-7.5.3-darkviolet?style=for-the-badge&logo=astro&logoColor=white&labelColor=101010)](https://astro.build/) &nbsp;
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.3.5-dodgerblue?style=for-the-badge&logo=tailwindcss&logoColor=white&labelColor=101010)](https://tailwindcss.com/) &nbsp;
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue?style=for-the-badge&logo=typescript&logoColor=white&labelColor=101010)](https://www.typescriptlang.org/) &nbsp;
+[![pnpm](https://img.shields.io/badge/pnpm-10-pink?style=for-the-badge&logo=pnpm&logoColor=white&labelColor=101010)](https://pnpm.io/) &nbsp;
 [![Vercel](https://img.shields.io/badge/Vercel-static-gray?style=for-the-badge&logo=vercel&logoColor=white&labelColor=101010)](https://vercel.com)
 
 ## 🙋‍♂️ Autor
@@ -71,16 +71,20 @@ http://localhost:4321
 - `src/i18n/` → archivos JSON de traducciones y helpers
 - `src/components/` → componentes reutilizables
 - `src/layouts/` → layouts compartidos
-- `public/` → imágenes y activos estáticos
+- `src/assets/` → imágenes y recursos procesados por Astro
+- `public/` → activos estáticos servidos directamente (iconos, manifiesto y capturas)
 
 ---
 
 ## 🛠 Dependencias clave
 
-- `astro` (6.x)
+- `astro` (7.x)
 - `tailwindcss` (4.x)
-- `typescript` (5.x)
-- `astro-seo`, `astro-sitemap`, `astro-robots-txt`, `astro-compress`
+- `typescript` (6.x)
+- `@devicons-pack/astro` (Devicons como SVG inline, sin JavaScript en cliente)
+- `astro-seo`, `@astrojs/sitemap`, `astro-robots-txt`
+
+Los iconos de tecnologías y herramientas de la sección «Sobre mí» usan `@devicons-pack/astro` cuando están disponibles en su catálogo. Vertex AI y Redmine se cargan desde SVG locales en `public/logos/`.
 
 ---
 

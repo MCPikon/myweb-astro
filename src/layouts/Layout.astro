@@ -1,11 +1,13 @@
 ---
-import "src/styles/global.css";
+import "@/styles/global.css";
 
 import { ClientRouter } from "astro:transitions";
 import { Font } from "astro:assets";
 
 interface Props {
   title: string;
+  description?: string;
+  noIndex?: boolean;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.url.origin).toString();
@@ -14,14 +16,17 @@ const resolvedImageWithDomain = new URL(
   Astro.url.origin,
 ).toString();
 
-const { title } = Astro.props;
+const { title, description, noIndex = false } = Astro.props;
 const pageTitle = title || "Javier Picón";
 
 const currentLocale = Astro.currentLocale || "es";
 const isSpanish = currentLocale === "es";
-const metaDescription = isSpanish
-  ? "Portfolio de Javier Picón, desarrollador backend especializado en banca con Java y GEN IA."
-  : "Javier Picón's portfolio, a backend developer focused on banking solutions with Java and GEN IA.";
+const metaDescription = description ?? (isSpanish
+  ? "Portfolio de Javier Picón, desarrollador backend con experiencia en banca de empresas, microservicios Java e IA generativa."
+  : "Javier Picón's portfolio: a backend developer experienced in corporate banking, Java microservices, and generative AI.");
+const socialImageAlt = isSpanish
+  ? "Portfolio de Javier Picón, desarrollador backend"
+  : "Javier Picón's backend developer portfolio";
 const ogLocale = isSpanish ? "es_ES" : "en_US";
 const alternateLocale = isSpanish ? "en_US" : "es_ES";
 const alternatePath = isSpanish
@@ -57,7 +62,7 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={metaDescription} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noIndex ? "noindex, follow" : "index, follow"} />
     <meta name="theme-color" content="#141414" />
     <meta name="generator" content={Astro.generator} />
     <meta
@@ -93,15 +98,16 @@ const structuredData = {
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Portfolio de Javier Picón" />
+    <meta property="og:image:alt" content={socialImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@mcpikon" />
     <meta name="twitter:creator" content="@mcpikon" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={resolvedImageWithDomain} />
-    <meta name="twitter:image:alt" content="Portfolio de Javier Picón" />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
     <script
+      is:inline
       type="application/ld+json"
       set:html={JSON.stringify(structuredData)}
     />
@@ -205,7 +211,7 @@ const structuredData = {
       })();
     </script>
     <ClientRouter />
-    <Font cssVariable="--font-ibm-plex-sans" preload />
+    <Font cssVariable="--font-geist" preload />
   </head>
   <body class="antialiased header-padding-transition">
     <slot />
@@ -269,7 +275,7 @@ const structuredData = {
         padding-top: 3.5rem;
       }
       body {
-        font-family: var(--font-ibm-plex-sans), system-ui, sans-serif;
+        font-family: var(--font-geist), system-ui, sans-serif;
         background-color: var(--color-bg);
         color: var(--color-text);
         background-size: 22px 22px;
