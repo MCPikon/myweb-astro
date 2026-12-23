@@ -4,13 +4,23 @@
         "TYPE": "Full-Time",
         "COMPANY": "Sensu de Servicios y Desarrollos SL",
         "DATE": "July 2024 - Present",
-        "DESCRIPTION": "Implemented and maintained Java (Spring Boot) microservices and batch processes for corporate banking operations, including remittances, direct debits, and transfers, using asynchronous messaging with Kafka and RabbitMQ. Analyzed impact and delivered enhancements to production microservices, while resolving incidents. Accessed Oracle data with JPA and wrote SQL scripts for schema changes, rollbacks, and table cleanup. Maintained a RAG solution with Gemini/Vertex AI, improving prompts and migrating to newer Gemini versions. Deployed with Docker and Kubernetes on GCP/AWS and worked with Scrum, Jira, and Redmine."
+        "DESCRIPTION": [
+            "Implemented and maintained Java (Spring Boot) microservices and batch processes for corporate banking operations, including remittances, direct debits, and transfers.",
+            "Used asynchronous messaging with Kafka and RabbitMQ.",
+            "Analyzed impact, delivered enhancements to production microservices, and resolved incidents.",
+            "Accessed Oracle data with JPA and wrote SQL scripts for schema changes, rollbacks, and table cleanup.",
+            "Maintained a RAG solution with Gemini/Vertex AI, improving prompts and migrating to newer Gemini versions.",
+            "Deployed with Docker and Kubernetes on GCP/AWS and worked with Scrum, Jira, and Redmine."
+        ]
     },
     {
         "JOB": "Java Developer",
         "TYPE": "Internship",
         "COMPANY": "Agrupo Sistemas",
         "DATE": "April 2023 - July 2023",
-        "DESCRIPTION": "Developed unit and integration tests with JUnit and Mockito for Java 19 and Spring Boot microservices. Contributed to a Digital Presence project in an AWS environment."
+        "DESCRIPTION": [
+            "Developed unit and integration tests with JUnit and Mockito for Java 19 and Spring Boot microservices.",
+            "Contributed to a Digital Presence project in an AWS environment."
+        ]
     }
 ]

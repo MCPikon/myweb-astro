@@ -13,8 +13,8 @@ export default defineConfig({
   },
   fonts: [
     {
-      name: "IBM Plex Sans",
-      cssVariable: "--font-ibm-plex-sans",
+      name: "Geist",
+      cssVariable: "--font-geist",
       provider: fontProviders.google(),
     },
   ],

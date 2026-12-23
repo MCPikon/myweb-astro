@@ -1,12 +1,16 @@
 ---
-import { getI18N } from "@/i18n";
-import vertexAI from "@/assets/logos/vertexai.svg";
-import intellijIdea from "@/assets/logos/intellij-idea.svg";
-import pycharm from "@/assets/logos/pycharm.svg";
+import { Icon } from "@devicons-pack/astro";
 import { Image } from "astro:assets";
+import { getI18N } from "@/i18n";
+import { ABOUT_ICON_GROUPS } from "@/utils/aboutIcons";
+import { DEVICON_NAMES } from "@/utils/constants";
 
 const currentLocale = Astro.currentLocale ?? "es";
 const i18n = getI18N({ currentLocale });
+
+const iconClass =
+  "h-12 w-12 object-contain transition-transform ease-in-out md:hover:scale-125 md:hover:animate-wave";
+
 ---
 
 <section id="about" class="w-5/6 mx-auto m-6">
@@ -34,140 +38,40 @@ const i18n = getI18N({ currentLocale });
       </p>
     </div>
     <section class="py-10">
-      <div class="container mx-auto">
-        <div class="reveal reveal-delay-1">
-          <h3 class="text-2xl text-transparent bg-clip-text bg-linear-to-r from-primary to-(--color-skills-title-to) font-extrabold py-3 text-center">
-            {i18n.ABOUT_SKILLS_TITLE}
-          </h3>
-          <div class="opacity-75 flex gap-5 flex-wrap w-full sm:justify-center justify-center">
-            <Image
-              class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
-              alt={"Java"}
-              width={48}
-              height={48}
-            />
-            <Image
-              class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg"
-              alt={"Spring"}
-              width={48}
-              height={48}
-            />
-            <Image
-              class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
-              alt={"Python"}
-              width={48}
-              height={48}
-            />
-            <Image
-              class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg"
-              alt={"Google Cloud"}
-              width={48}
-              height={48}
-            />
-            <Image
-              class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
-              src={vertexAI}
-              alt={"Vertex AI"}
-              width={48}
-              height={48}
-            />
-            <Image
-              class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg"
-              alt={"MySQL"}
-              width={48}
-              height={48}
-            />
-            <Image
-              class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqldeveloper/sqldeveloper-original.svg"
-              alt={"Oracle SQL Developer"}
-              width={48}
-              height={48}
-            />
-            <Image
-              class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-plain.svg"
-              alt={"MongoDB"}
-              width={48}
-              height={48}
-            />
-            <Image
-              class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-plain.svg"
-              alt={"Docker"}
-              width={48}
-              height={48}
-            />
-            <Image
-              class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-original.svg"
-              alt={"Kubernetes"}
-              width={48}
-              height={48}
-            />
-            <Image
-              class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-original.svg"
-              alt="Jenkins"
-              width={48}
-              height={48}
-            />
-            <Image
-              class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-plain.svg"
-              alt="Git"
-              width={48}
-              height={48}
-            />
+      <div class="container mx-auto space-y-8">
+        {ABOUT_ICON_GROUPS.map((group, index) => (
+          <div class={`reveal reveal-delay-${index + 1}`}>
+            <h3 class="mt-8 text-2xl text-transparent bg-clip-text bg-linear-to-r from-primary to-(--color-skills-title-to) font-extrabold py-3 text-center">
+              {i18n[group.titleKey]}
+            </h3>
+            <div class="opacity-80 flex gap-x-5 gap-y-6 flex-wrap justify-center">
+              {group.icons.map((icon) => (
+                <figure class="flex w-20 flex-col items-center gap-2 text-center">
+                  {"devicon" in icon ? (
+                    <Icon
+                      name={icon.devicon as (typeof DEVICON_NAMES)[number]}
+                      title={icon.name}
+                      class={iconClass}
+                      width={48}
+                      height={48}
+                    />
+                  ) : (
+                    <Image
+                      class={`${iconClass} md:hover:animate-wave`}
+                      src={icon.src ?? ""}
+                      alt={icon.name}
+                      width={48}
+                      height={48}
+                    />
+                  )}
+                  <figcaption class="text-xs leading-tight text-(--color-text-muted)">
+                    {icon.name}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
-        </div>
-      </div>
-      <div class="reveal reveal-delay-2">
-        <h3 class="mt-8 text-2xl text-transparent bg-clip-text bg-linear-to-r from-(--color-tools-title-from) to-(--color-tools-title-to) font-extrabold py-3 text-center">
-          {i18n.ABOUT_TOOLS_TITLE}
-        </h3>
-        <div class="opacity-75 flex gap-5 flex-wrap w-full sm:justify-center justify-center">
-          <Image
-            class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
-            src={intellijIdea}
-            alt={"IntelliJ IDEA"}
-            width={48}
-            height={48}
-          />
-          <Image
-            class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
-            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg"
-            alt={"VS Code"}
-            width={48}
-            height={48}
-          />
-          <Image
-            class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
-            src={pycharm}
-            alt={"PyCharm"}
-            width={48}
-            height={48}
-          />
-          <Image
-            class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
-            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg"
-            alt={"Postman"}
-            width={48}
-            height={48}
-          />
-          <Image
-            class="h-12 w-auto transition-all ease-in-out md:hover:scale-125 md:hover:animate-wave"
-            src="https://www.vectorlogo.zone/logos/amazon_aws/amazon_aws-icon.svg"
-            alt="AWS (S3)"
-            width={48}
-            height={48}
-          />
-        </div>
+        ))}
       </div>
     </section>
   </div>

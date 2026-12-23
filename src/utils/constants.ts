@@ -5,6 +5,33 @@ export const LINKEDIN_URL: string =
   "https://www.linkedin.com/in/javierpiconpastor/";
 export const EMAIL: string = "javierpiconpastor@gmail.com";
 
+export const DEVICON_NAMES = [
+  "java",
+  "spring",
+  "python",
+  "hibernate",
+  "apachekafka",
+  "rabbitmq",
+  "oracle",
+  "postgresql",
+  "mysql",
+  "mongodb",
+  "redis",
+  "googlecloud",
+  "amazonwebservices",
+  "docker",
+  "kubernetes",
+  "intellij",
+  "pycharm",
+  "vscode",
+  "git",
+  "jenkins",
+  "jira",
+  "githubcopilot",
+  "claude",
+  "claudecode",
+] as const;
+
 import feelsdetector from "@/assets/projects/feelsdetector.webp";
 import cinemarustback from "@/assets/projects/cinemarustback.webp";
 import cinemawebfront from "@/assets/projects/cinemawebfront.webp";

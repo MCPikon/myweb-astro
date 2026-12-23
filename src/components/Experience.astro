@@ -57,19 +57,9 @@ const EXPERIENCE = getI18NExperience({ currentLocale });
               {expItem.DATE}
             </time>
             <div class="text-base font-normal text-(--color-text-muted)">
-              {expItem.DESCRIPTION.includes(".") &&
-              expItem.DESCRIPTION.split(".").length > 2 ? (
-                <ul class="list-disc list-inside space-y-1">
-                  {expItem.DESCRIPTION.split(".")
-                    .map((point) => point.trim())
-                    .filter(Boolean)
-                    .map((point) => (
-                      <li>{point}.</li>
-                    ))}
-                </ul>
-              ) : (
-                expItem.DESCRIPTION
-              )}
+              <ul class="list-disc list-inside space-y-1">
+                {expItem.DESCRIPTION.map((point) => <li>{point}</li>)}
+              </ul>
             </div>
           </li>
         ))}
