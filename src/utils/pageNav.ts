@@ -43,7 +43,8 @@ export const initPageNav = () => {
 
   const handleBackClick = (e: MouseEvent) => {
     e.stopPropagation();
-    goBack();
+    const homeHref = backBtn.getAttribute("data-home-href");
+    if (homeHref) window.location.assign(homeHref);
   };
 
   const handleMenuClick = (e: MouseEvent) => {

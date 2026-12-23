@@ -14,7 +14,11 @@ const lostWebpWidths = [320, 480, 640, 960, lostWebp.width].filter(
 );
 ---
 
-<Layout title={i18n.NOT_FOUND_TITLE}>
+<Layout
+  title={i18n.NOT_FOUND_TITLE}
+  description={i18n.NOT_FOUND_DESCRIPTION}
+  noIndex
+>
   <main class="w-5/6 mx-auto relative" transition:persist>
     <PageNav title={i18n.NOT_FOUND_TITLE} />
     <section class="reveal-zoom">
@@ -22,13 +26,18 @@ const lostWebpWidths = [320, 480, 640, 960, lostWebp.width].filter(
         <h1 class="text-9xl font-semibold flex justify-center items-center">
           404
         </h1>
-        <p class="text-center font-semibold">{i18n.NOT_FOUND_DESCRIPTION}</p>
+        <p
+          class="text-center font-semibold"
+          id="not-found-description"
+          data-es={i18n.NOT_FOUND_DESCRIPTION}
+          data-en="The page you are trying to access does not exist."
+        >{i18n.NOT_FOUND_DESCRIPTION}</p>
         <div class="flex justify-center mt-6">
           <div class="relative inline-block">
             <Image
               class="rounded-xl lost-image"
               src={lostWebp}
-              alt="lost-gif"
+              alt="Illustration of a person who is lost"
               height={lostWebp.height}
               width={lostWebp.width}
               widths={lostWebpWidths}
@@ -43,8 +52,11 @@ const lostWebpWidths = [320, 480, 640, 960, lostWebp.width].filter(
         </div>
         <div class="flex justify-center mt-6">
           <a
-            href={currentLocale === "es" ? "/" : `/${currentLocale}/`}
+            id="not-found-home-link"
+            href="/"
             class="lost-button px-4 py-2 rounded-xl font-semibold transition-all ease-in-out"
+            data-es={i18n.NOT_FOUND_BUTTON}
+            data-en="Go back to Home"
           >
             {i18n.NOT_FOUND_BUTTON}
           </a>
@@ -149,6 +161,55 @@ const lostWebpWidths = [320, 480, 640, 960, lostWebp.width].filter(
   </style>
 
   <script>
+    const isEnglish = window.location.pathname.startsWith("/en/");
+    if (isEnglish) {
+      const description = document.querySelector<HTMLElement>("#not-found-description");
+      const homeLink = document.querySelector<HTMLAnchorElement>("#not-found-home-link");
+      const title = "Page not found | Javier Picón";
+
+      document.documentElement.lang = "en";
+      document.title = title;
+      document.querySelector('meta[name="description"]')?.setAttribute(
+        "content",
+        description?.dataset.en ?? "The page you are trying to access does not exist.",
+      );
+      if (description) description.textContent = description.dataset.en ?? "";
+      if (homeLink) {
+        homeLink.href = "/en/";
+        homeLink.textContent = homeLink.dataset.en ?? "Go back to Home";
+      }
+
+      const pageTitle = document.querySelector<HTMLElement>(".page-nav-title-chip");
+      if (pageTitle) pageTitle.textContent = "Page not found";
+      const backButton = document.querySelector<HTMLButtonElement>("#back-button");
+      backButton?.setAttribute("data-home-href", "/en/");
+      backButton?.setAttribute("aria-label", "Home");
+      backButton?.setAttribute("title", "Home");
+
+      const navLabels = ["Home", "About", "Experience", "Download CV", "Español"];
+      document.querySelectorAll<HTMLAnchorElement>("#page-menu-item a.page-nav-link").forEach((link, index) => {
+        const labelNode = Array.from(link.childNodes).find((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim());
+        if (labelNode && navLabels[index]) labelNode.textContent = `\n        ${navLabels[index]}\n      `;
+        if (index === 0) link.href = "/en/";
+        if (index === 1) link.href = "/en/#about";
+        if (index === 2) link.href = "/en/#experience";
+        if (index === 4) {
+          link.href = "/";
+          link.setAttribute("aria-label", "Spanish");
+        }
+      });
+      const themeButton = document.querySelector<HTMLButtonElement>("#page-theme-toggle");
+      if (themeButton) {
+        themeButton.dataset.labelLight = "Switch to light mode";
+        themeButton.dataset.labelDark = "Switch to dark mode";
+        const isLight = document.documentElement.dataset.theme === "light";
+        const themeLabel = isLight ? "Switch to dark mode" : "Switch to light mode";
+        themeButton.setAttribute("aria-label", themeLabel);
+        const label = themeButton.querySelector("span");
+        if (label) label.textContent = themeLabel;
+      }
+    }
+
     const image = document.querySelector(".lost-image");
     const imageElement = image instanceof HTMLImageElement ? image : null;
     const imageId = imageElement?.getAttribute("data-image-id");

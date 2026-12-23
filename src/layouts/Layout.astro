@@ -7,6 +7,7 @@ import { Font } from "astro:assets";
 interface Props {
   title: string;
   description?: string;
+  noIndex?: boolean;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.url.origin).toString();
@@ -15,7 +16,7 @@ const resolvedImageWithDomain = new URL(
   Astro.url.origin,
 ).toString();
 
-const { title, description } = Astro.props;
+const { title, description, noIndex = false } = Astro.props;
 const pageTitle = title || "Javier Picón";
 
 const currentLocale = Astro.currentLocale || "es";
@@ -61,7 +62,7 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={metaDescription} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noIndex ? "noindex, follow" : "index, follow"} />
     <meta name="theme-color" content="#141414" />
     <meta name="generator" content={Astro.generator} />
     <meta

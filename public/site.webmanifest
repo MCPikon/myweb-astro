@@ -1,7 +1,7 @@
 {
   "name": "Javier Picón Portfolio",
   "short_name": "Javier Picón",
-  "description": "Portfolio de Javier Picón, desarrollador backend especializado en banca con Java y GEN IA.",
+  "description": "Portfolio de Javier Picón, desarrollador backend con experiencia en banca de empresas, microservicios Java e IA generativa.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#141414",
@@ -16,6 +16,11 @@
       "src": "/favicon-32x32.png",
       "sizes": "32x32",
       "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ]
 }

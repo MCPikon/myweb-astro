@@ -143,6 +143,14 @@ const langPath = currentLocale === "en" ? "/" : "/en";
 </div>
 
 <style>
+  :global(html.menu-scroll-locked .header-section) {
+    left: calc(50% - var(--menu-scrollbar-compensation, 0px) / 2);
+  }
+
+  :global(html.menu-scroll-locked) #hamburger > div:first-child {
+    right: calc(-0.625rem + var(--menu-scrollbar-compensation, 0px));
+  }
+
   /* ── Liquid Glass: botón lateral ── */
   .glass-btn {
     background: color-mix(in srgb, var(--color-primary) 35%, transparent);
@@ -309,6 +317,8 @@ const langPath = currentLocale === "en" ? "/" : "/en";
     const icon = document.getElementById("icon-svg");
     const links = document.querySelectorAll(".nav-link");
     const header = document.querySelector(".header-section");
+    const body = document.body;
+    const originalBodyPaddingRight = body.style.paddingRight;
 
     const isOpen = () => menu?.classList.contains("open") ?? false;
 
@@ -319,7 +329,16 @@ const langPath = currentLocale === "en" ? "/" : "/en";
       icon?.classList.add("icon-right");
       header?.classList.remove("z-50");
       header?.classList.add("z-10");
-      document.body.style.overflow = "hidden";
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+      if (scrollbarWidth > 0) {
+        document.documentElement.style.setProperty(
+          "--menu-scrollbar-compensation",
+          `${scrollbarWidth}px`,
+        );
+        document.documentElement.classList.add("menu-scroll-locked");
+        body.style.paddingRight = `${scrollbarWidth}px`;
+      }
+      body.style.overflow = "hidden";
       // Añadir estado al historial para capturar el botón "atrás" en móvil
       history.pushState({ menuOpen: true }, "");
     };
@@ -331,7 +350,10 @@ const langPath = currentLocale === "en" ? "/" : "/en";
       icon?.classList.remove("icon-right");
       header?.classList.remove("z-10");
       header?.classList.add("z-50");
-      document.body.style.overflow = "";
+      body.style.overflow = "";
+      body.style.paddingRight = originalBodyPaddingRight;
+      document.documentElement.classList.remove("menu-scroll-locked");
+      document.documentElement.style.removeProperty("--menu-scrollbar-compensation");
     };
 
     const toggle = () => (isOpen() ? close() : open());

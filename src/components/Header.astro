@@ -16,7 +16,12 @@ const currentLocale = Astro.currentLocale ?? "es";
 const i18n = getI18N({ currentLocale }) as Record<string, string>;
 const themeToggleToLight = i18n["THEME_TOGGLE_TO_LIGHT"] ?? "";
 const themeToggleToDark = i18n["THEME_TOGGLE_TO_DARK"] ?? "";
-const languagePath = currentLocale === "en" ? "/" : "/en";
+const currentPath = Astro.url.pathname;
+const languagePath =
+  currentLocale === "en"
+    ? currentPath.replace(/^\/en(?=\/|$)/, "") || "/"
+    : `/en${currentPath === "/" ? "" : currentPath}`;
+const languageHref = `${languagePath}${Astro.url.search}${Astro.url.hash}`;
 ---
 
 <section class="header-section fixed left-1/2 right-auto top-5 z-50 mx-auto mt-3 mb-6 w-[min(1200px,calc(100%-2rem))] -translate-x-1/2 transition-[width,margin,top,transform] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] max-md:mt-2 max-md:mb-5 max-md:w-[calc(100%-1.5rem)] max-md:duration-420">
@@ -45,7 +50,7 @@ const languagePath = currentLocale === "en" ? "/" : "/en";
 
     <div class="flex items-center gap-1">
       <a
-        href={languagePath}
+        href={languageHref}
         lang={currentLocale === "en" ? "es" : "en"}
         aria-label={i18n.INDEX_NAV_LINK_6}
         title={i18n.INDEX_NAV_LINK_6}
